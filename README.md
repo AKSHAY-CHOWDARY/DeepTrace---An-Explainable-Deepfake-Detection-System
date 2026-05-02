@@ -2,7 +2,19 @@
 
 An end-to-end deepfake detection project that combines a PyTorch video classifier, Grad-CAM visual explanations, a FastAPI inference service, and a Next.js interface for uploading videos and reviewing the model's evidence.
 
-The system is designed for interpretable media forensics: it predicts whether a video is real or fake, returns confidence, generates frame-level Grad-CAM heatmaps, and optionally uses Qwen-VL through Hugging Face to produce a plain-language explanation.
+The system predicts whether a video is real or fake, returns confidence, generates frame-level Grad-CAM heatmaps, and can optionally use Qwen-VL through Hugging Face to produce a plain-language explanation.
+
+## Output Preview
+
+The detector does not only return a label. It also shows visual evidence through Grad-CAM so visitors can clearly see which facial regions influenced the prediction.
+
+| Morphed / Manipulated Frame | Grad-CAM Output |
+| --- | --- |
+| ![](docs/assets/showcase/frame-01-morphed.png) | ![](docs/assets/showcase/frame-01-gradcam.png) |
+
+## System Architecture
+
+![System Architecture](docs/assets/system-architecture.png)
 
 ## Highlights
 
@@ -13,25 +25,6 @@ The system is designed for interpretable media forensics: it predicts whether a 
 - Next.js frontend with drag-and-drop upload, confidence display, frame playback, and AI explanation panel.
 - Training, evaluation, inference, resume-training, and visualization scripts.
 - Research-friendly documentation for architecture, datasets, model behavior, and publication status.
-
-## System Overview
-
-```mermaid
-flowchart LR
-    A[Video Upload] --> B[FastAPI Backend]
-    B --> C[Frame Sampling]
-    C --> D[Face Detection and Preprocessing]
-    D --> E[ResNet50 Feature Extractor]
-    E --> F[Temporal + Channel Attention]
-    F --> G[BiLSTM Temporal Modeling]
-    G --> H[Real/Fake Prediction]
-    G --> I[Grad-CAM Heatmaps]
-    H --> J[Qwen-VL Explanation]
-    I --> J
-    H --> K[Next.js Results UI]
-    I --> K
-    J --> K
-```
 
 ## Repository Structure
 
@@ -162,21 +155,6 @@ Do not add the unpublished paper PDF to the public repo yet unless your supervis
 2. Add a short research summary in [docs/RESEARCH.md](docs/RESEARCH.md).
 3. After publication, add the DOI, citation, and accepted paper link.
 4. If allowed before publication, upload a preprint to arXiv/SSRN/institutional repository and link to that stable page.
-
-## Visual Evidence Showcase
-
-Use this section to show how the system behaves on sample manipulated frames. Add permission-safe images under `docs/assets/showcase/`.
-
-| Morphed / Manipulated Frame | Grad-CAM Output |
-| --- | --- |
-| `docs/assets/showcase/frame-01-morphed.png` | `docs/assets/showcase/frame-01-gradcam.png` |
-| `docs/assets/showcase/frame-02-morphed.png` | `docs/assets/showcase/frame-02-gradcam.png` |
-
-After adding images, replace the paths above with Markdown image tags like:
-
-```md
-| ![](docs/assets/showcase/frame-01-morphed.png) | ![](docs/assets/showcase/frame-01-gradcam.png) |
-```
 
 ## License
 
